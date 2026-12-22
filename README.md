@@ -20,8 +20,6 @@ Open `index.html` on GitHub, click the pencil icon, edit and commit.
 
 **Products:** find `const P=[`. Each product has, in this order: name, price in US dollars, description, link, picture and an optional list of contents. Keep the quotes and commas.
 
-**Missing link:** "How Smart People Raise Money Fast" has empty link quotes, so it shows "Link coming soon". Paste its full affiliate link into the first pair of empty quotes.
-
 ## Check after deploying
 - Each **Buy now** button opens the right product.
 - Product pictures load.
