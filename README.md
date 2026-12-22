@@ -16,7 +16,7 @@ After that, each commit to the main branch updates the site.
 ## Make changes
 Open `index.html` on GitHub, click the pencil icon, edit and commit.
 
-**WhatsApp number:** find `const WHATSAPP = "";` and put your number inside the quotes, with country code and digits only.
+**WhatsApp number:** find `const WHATSAPP` and change the digits inside the quotes (country code first, digits only).
 
 **Products:** find `const P=[`. Each product has, in this order: name, price in US dollars, description, link, picture and an optional list of contents. Keep the quotes and commas.
 
