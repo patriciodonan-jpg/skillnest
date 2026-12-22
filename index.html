@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>SkillNest shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0e1020;--panel:#1a1d35;--line:#2e325a;--fg:#f2f3ff;--muted:#b4b7d4;--gold:#ffc53d;--on:#141000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2}
+button{font:800 13px Manrope,system-ui,sans-serif;color:var(--fg);background:transparent;border:1px solid #4a4f80;border-radius:999px;padding:9px 14px;cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold);color:var(--on)}
+button:hover{filter:brightness(1.25)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font-size:22px;font-weight:800}.logo span{color:var(--gold)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:38px 20px;background:linear-gradient(135deg,#232750,#131530 70%);border:1px solid var(--line)}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,7vw,52px);max-width:14ch;position:relative;animation:up .8s both}
+.hero p{margin:0;max-width:44ch;color:var(--muted);position:relative;animation:up .8s .15s both}
+.orb{position:absolute;right:-60px;top:-50px;width:250px;height:250px;background:var(--gold);opacity:.28;border-radius:42% 58% 63% 37%;animation:morph 9s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:60% 40% 35% 65%;transform:rotate(70deg) translateY(30px)}}
+@keyframes up{from{transform:translateY(20px);opacity:.2}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));padding-block:20px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;animation:up .6s both;transition:transform .25s,border-color .25s}
+.item:hover{transform:translateY(-6px);border-color:var(--gold)}
+.pic{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(circle,#2e3263,#14162b)}
+.pic b{color:var(--gold);font:800 44px "Bricolage Grotesque",sans-serif;animation:bob 4s ease-in-out infinite}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14162b}
+.info{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{margin:0;font-size:17px}
+.info p{margin:0;color:var(--muted)}
+.price{font-size:20px;font-weight:800;color:var(--gold);margin-top:auto}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+footer{color:var(--muted);font-size:12.5px;padding-block:6px 90px}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--on);border:0;padding:13px 18px;box-shadow:0 6px 24px #0009}
+dialog{width:min(440px,calc(100% - 32px));max-height:80vh;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--fg);padding:20px}
+dialog::backdrop{background:#000b}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:10px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="wrap">
+<header><div class="logo">Skill<span>Nest</span></div><button id="cartBtn">Cart (0)</button></header>
+<section class="hero"><div class="orb"></div><h1>Learn a skill. Start today.</h1><p>Online courses for students and anyone else who wants to learn, in Ghana and abroad.</p></section>
+<main class="grid" id="grid"></main>
+<footer>I earn a commission when you buy through links on this site. You pay on the seller's website, and the price shown at checkout applies (it may appear in your chosen currency, with a processing fee). Results depend on your effort and no income is guaranteed.</footer>
+</div>
+<button class="wa" id="wa">WhatsApp us</button>
+<dialog id="dlg"><div id="body"></div><p id="note" role="status"></p><button id="close">Close</button></dialog>
+<script>
+// Your WhatsApp number with country code, digits only. Example format: 233XXXXXXXXX
+const WHATSAPP = "";
+const D="https://digitstem.com/", I=D+"assets/images/", T=D+"t/";
+// name, price (USD), description, link, picture, contents
+const P=[
+["The 24-Hours Creator Sprint: Build & Sell a Digital Product with AI",10,"Build a digital product with AI on day one and learn to sell it on day two.",D+"a/4r9tgz69",I+"product/6aee380f3a00b1793996815.png",["10 video lessons","Course guide with 8 examples","17 AI prompts","Sprint workbook","Marketing playbook"]],
+["Faceless YouTube Clipping",100,"Find niches, edit videos and upload them using a smartphone.",D+"a/emj47atu",I+"product/6b0f325b1f0f71796158043.png",["6 modules, 14 lessons","Channel setup and branding","Scripts, editing and thumbnails"]],
+["The Ultimate Money Machine (U.M.M)",29,"A course on ways to earn money online.",T+"dVJCd0ZrTDVmNEF6MEdyYXJxY3JYZz09-NDMwOTg2",I+"campaign/thumb/678229907c9e91736583568.jpg"],
+["How Smart People Raise Money Fast for Any Program",10,"A guide to raising money for a programme you want to join.","",""],
+["WhatsApp Instant Marketing",22,"Learn to promote and sell using WhatsApp.",T+"c1FzTmxMR3dqMFVQQzgzNk9iMG1VZz09-NDMwOTg2",I+"campaign/thumb/642bede667d9e1680600550.png"],
+["Amazon KDP For All Devices",40,"Learn to publish books with Amazon Kindle Direct Publishing.",T+"ZWx1Y2dLRDl3V0I0VExlbW9SRmdxQT09-NDMwOTg2",I+"campaign/thumb/642be9977aa111680599447.png"],
+["Data Analytics: SQL, Excel and Power BI + AI Guide",60,"Learn to work with data using SQL, Excel, Power BI and AI.",T+"Y2lRWVUvZkhFZG1jbmJhOVBzNnU5UT09-NDMwOTg2",I+"campaign/thumb/642c9d905e12f1680645520.png"],
+["Mini Importation Goldmine",20,"Learn how small-scale importing and reselling works.",T+"MUpMUzBaYTBSZU5iRjN5dDJ1NlRlZz09-NDMwOTg2",I+"campaign/thumb/642c95a7623f51680643495.png"],
+["China Import without Agent Course",40,"Learn to import from China without using an agent.",T+"djk3OXlYaWRnaGNZaVRORTBZVEpXZz09-NDMwOTg2",I+"campaign/thumb/643be0ba5aafa1681645754.png"]
+];
+const $=id=>document.getElementById(id);
+let cart=new Set();
+try{cart=new Set(JSON.parse(localStorage.getItem("cart")||"[]"))}catch(e){}
+const buy=k=>P[k][3]?`<button class="main" data-buy="${k}">Buy now</button>`:`<button disabled>Link coming soon</button>`;
+$("grid").innerHTML=P.map((x,k)=>`<article class="item" style="animation-delay:${k*.08}s"><div class="pic"><b aria-hidden="true">${x[0].replace(/^(The|How) /,"")[0]}</b>${x[4]?`<img src="${x[4]}" alt="${x[0]}" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div class="info"><h3>${x[0]}</h3><p>${x[2]}</p><div class="price">$${x[1]}</div><div class="acts">${buy(k)}<button data-add="${k}">${cart.has(k)?"Added ✓":"Add to cart"}</button><button data-see="${k}">View details</button></div></div></article>`).join("");
+function save(){$("cartBtn").textContent=`Cart (${cart.size})`;try{localStorage.setItem("cart",JSON.stringify([...cart]))}catch(e){}
+ document.querySelectorAll("[data-add]").forEach(b=>b.textContent=cart.has(+b.dataset.add)?"Added ✓":"Add to cart")}
+function show(h){$("body").innerHTML=h;$("note").textContent="";if(!$("dlg").open)$("dlg").showModal()}
+function cartView(){show("<h2>Your cart</h2>"+(cart.size?[...cart].map(k=>`<div class="line"><span>${P[k][0]} · $${P[k][1]}</span><span>${buy(k)} <button data-del="${k}">Remove</button></span></div>`).join("")+"<p>Each course is paid for separately on the seller's page.</p>":"<p>Your cart is empty. Tap “Add to cart” on a course.</p>"))}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.buy!==undefined)window.open(P[d.buy][3],"_blank","noopener");
+ else if(d.add!==undefined){cart.add(+d.add);save()}
+ else if(d.del!==undefined){cart.delete(+d.del);save();cartView()}
+ else if(d.see!==undefined){const x=P[d.see];show(`<h2>${x[0]}</h2><p>${x[2]}</p>${x[5]?`<ul>${x[5].map(t=>`<li>${t}</li>`).join("")}</ul>`:"<p>Check the seller's page for the full list of lessons before you pay.</p>"}<p><b>$${x[1]}</b></p>${buy(d.see)}`)}
+ else if(b.id==="cartBtn")cartView();
+ else if(b.id==="close")$("dlg").close();
+ else if(b.id==="wa"){if(WHATSAPP)window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Hello SkillNest, I have a question about a course."),"_blank","noopener");else show("<h2>WhatsApp</h2><p>The number has not been added yet.</p>")}
+});
+save();
+</script>
+</body>
+</html>
