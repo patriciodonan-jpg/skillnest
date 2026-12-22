@@ -5,6 +5,7 @@ An animated shop page for affiliate courses. Visitors can view details, save cou
 ## Files
 - `index.html`: the whole website (design and code)
 - `README.md`: this guide
+- `img/`: drawn pictures for courses that have no promo image
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: make the site installable as an app
 
 ## Put it online
