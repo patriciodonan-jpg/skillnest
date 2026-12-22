@@ -5,10 +5,11 @@ An animated shop page for affiliate courses. Visitors can view details, save cou
 ## Files
 - `index.html`: the whole website (design and code)
 - `README.md`: this guide
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: make the site installable as an app
 
 ## Put it online
 1. Create a GitHub repository, for example `skillnest`.
-2. Upload both files and commit.
+2. Upload all the files and commit.
 3. In Vercel, choose **Add New > Project**, import the repository and click **Deploy**.
 
 After that, each commit to the main branch updates the site.
@@ -25,3 +26,4 @@ Open `index.html` on GitHub, click the pencil icon, edit and commit.
 - Product pictures load.
 - The cart adds and removes items.
 - The WhatsApp button opens your chat.
+- **Install app** adds SkillNest to the phone's home screen.
